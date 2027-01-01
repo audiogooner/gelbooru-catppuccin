@@ -3,3 +3,5 @@ dist/
 *.css.map
 lint-results.json
 snapshots/
+preview/
+.DS_Store

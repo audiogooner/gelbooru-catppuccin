@@ -49,6 +49,17 @@ npm run preview:install    # once; then reload the Cursor window
 
 After that, **Alt+Shift+S** also screenshots matching elements into `snapshots/previews/` (gitignored). Hover a rule to see the last capture. Turn off **Black out media** first if you want post thumbnails visible in the preview.
 
+## Style preview
+
+A 16:9 WebP of the posts list, for a [userstyles.world](https://userstyles.world) preview. `userstyle-dev preview` takes the frame, injects the theme, and writes WebP quality 100. This project’s hook (`scripts/preview.mjs`) loads the posts and swaps on-screen thumbnails for the original files. The default frame is a 1024×576 window (three thumbnail columns) at 2×, so the file is 2048×1152. `--scale` can go up to 16 (16384×9216) before Chromium refuses the shot. The first run needs `npx playwright install chromium`.
+
+```bash
+npm run preview:shot -- --query "rating:general" --search "rating:general"
+npm run preview:shot -- --query "bbmasa rating:general" --search "bbmasa" --scale 3
+```
+
+`--query` is the tag search that loads the posts. `--search` is the text in the search box; it defaults to the query. The image is written to `preview/post-list.webp` (gitignored). userstyles.world asks that preview images stay suitable for a general audience.
+
 ## Export
 
 ```bash

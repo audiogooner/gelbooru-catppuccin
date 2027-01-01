@@ -433,6 +433,11 @@ export const bundles = [
 export const exportFile = "gelbooru.user.css";
 export const exportMinFile = "gelbooru.min.user.css";
 
+export const preview = {
+  file: "scripts/preview.mjs",
+  out: "preview/post-list.webp",
+};
+
 const live = { userscriptOnly: true };
 
 export const snapshotPages = [

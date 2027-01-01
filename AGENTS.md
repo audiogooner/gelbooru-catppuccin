@@ -13,6 +13,7 @@ Gelbooru UserStyle. Edit SCSS under `src/`; `style.config.mjs` registers `@-moz-
 | `npm run export` | Expanded + minified UserStyle |
 | `npm run snapshot:fetch` | Public page snapshots (`--only id`, `--force`) |
 | `npm run preview:install` | Symlink the selector-hover editor extension |
+| `npm run preview:shot` | 16:9 posts-list preview (`--query`, `--search`) |
 
 ## Selectors
 
