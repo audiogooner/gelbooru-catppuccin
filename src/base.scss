@@ -6,6 +6,8 @@
    ---------------------------------------------------- */
 :root {
   @include palette.palette;
+  /* SF Pro on macOS, Segoe UI on Windows, Roboto on Android. */
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 /* ----------------------------------------------------
@@ -15,6 +17,22 @@ html,
 body {
   background-color: var(--base) !important;
   color: var(--text) !important;
+  font-family: var(--font-sans) !important;
+}
+
+/* One root size on every page. Bootstrap sets 10px; the grid pages leave the
+   browser default, and rem has to mean the same length either way. */
+html {
+  font-size: 16px !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans) !important;
 }
 
 a {
@@ -24,6 +42,19 @@ a {
 /* ----------------------------------------------------
    FORM ELEMENTS
    ---------------------------------------------------- */
+/* Controls and jQuery UI widgets otherwise keep Arial or the browser face. */
+button,
+input,
+select,
+textarea,
+.ui-widget,
+.ui-widget button,
+.ui-widget input,
+.ui-widget select,
+.ui-widget textarea {
+  font-family: var(--font-sans) !important;
+}
+
 textarea,
 input {
   background-color: var(--surface0);
@@ -295,14 +326,20 @@ body:has(.ui-menu.ui-autocomplete:not([style*="display: none"])) {
     transition: color 0.5s;
   }
 
-  > div:nth-child(8) > a:nth-child(1),
+  > div:nth-child(8) > a,
   > small:nth-child(19) a {
     color: var(--blue) !important;
+
+    &:hover,
+    &:focus {
+      color: var(--blue) !important;
+    }
   }
 
   > div:nth-child(8),
   > small:nth-child(18) {
     color: var(--subtext2) !important;
+    font-family: var(--font-sans) !important;
   }
 
   > small:nth-child(19) {
@@ -320,6 +357,7 @@ body:has(.ui-menu.ui-autocomplete:not([style*="display: none"])) {
 
   > a:nth-child(n) {
     color: var(--subtext1) !important;
+    font-family: var(--font-sans) !important;
     transition: color 140ms;
 
     &:hover {

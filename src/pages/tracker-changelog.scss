@@ -26,7 +26,7 @@
   h3 {
     margin: 0 0 1rem !important;
     color: var(--text) !important;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -42,7 +42,7 @@
 .container-fluid > div[style*="padding-left"] {
   padding: 0 !important;
   color: var(--subtext1);
-  font-family: verdana, sans-serif, helvetica;
+  font-family: var(--font-sans);
   font-size: 12px;
   line-height: 2;
 

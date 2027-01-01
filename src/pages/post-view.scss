@@ -110,7 +110,7 @@ ul.tag-list {
 
   h3 {
     margin: 1rem 0 0.4rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.05em;
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -169,7 +169,7 @@ ul.tag-list {
 
   > h2 {
     margin: 1.25rem 0 0.75rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     color: var(--text);
@@ -533,7 +533,7 @@ ul.tag-list {
     height: 100%;
     padding: 0 0.75rem;
     font-size: 12px;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     background: var(--surface0);
     border-radius: 7px;
 
@@ -581,7 +581,7 @@ table.post-view {
 
   h2 {
     margin: 0 0 0.65rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     color: var(--text);

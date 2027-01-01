@@ -47,7 +47,7 @@ main > span {
   margin: 0 1.25rem;
   padding: 1rem 0 0.7rem;
   color: var(--subtext0);
-  font-family: HideSeps, verdana, sans-serif, helvetica;
+  font-family: HideSeps, var(--font-sans);
   font-size: 0.95em !important;
 
   &:not(:first-of-type) {
@@ -55,7 +55,7 @@ main > span {
   }
 
   > a {
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
   }
 
   > a:nth-child(2) {

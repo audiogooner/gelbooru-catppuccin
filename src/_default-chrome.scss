@@ -4,7 +4,7 @@
 
 @mixin navbar {
   body {
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     line-height: 1.42857143;
   }
@@ -28,7 +28,7 @@
       font-size: 12px !important;
       font-weight: normal;
       line-height: 1.42857143;
-      font-family: verdana, sans-serif, helvetica;
+      font-family: var(--font-sans);
     }
   }
 
@@ -99,7 +99,7 @@
         content: "Settings";
         font-size: 12px;
         font-weight: inherit;
-        font-family: verdana, sans-serif, helvetica;
+        font-family: var(--font-sans);
         line-height: 1.42857143;
       }
     }
@@ -148,7 +148,7 @@
       font-size: 12px !important;
       font-weight: normal;
       line-height: 1.42857143;
-      font-family: verdana, sans-serif, helvetica;
+      font-family: var(--font-sans);
       white-space: nowrap;
       text-decoration: none;
     }

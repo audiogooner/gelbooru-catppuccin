@@ -14,7 +14,7 @@
     overflow: hidden;
     background: var(--surface0) !important;
     border: 0;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     line-height: 1.42857143;
   }
@@ -48,7 +48,7 @@
   #navbar .navbar-nav > li > a {
     padding: 20px 16px 23px !important;
     color: var(--text) !important;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     font-weight: normal;
     line-height: 1.42857143;
@@ -113,7 +113,7 @@
       padding: 15px 15px !important;
       margin: 0 !important;
       color: var(--text) !important;
-      font-family: verdana, sans-serif, helvetica;
+      font-family: var(--font-sans);
       font-size: 12px !important;
       font-weight: normal;
       line-height: 1.42857143;

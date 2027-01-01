@@ -23,7 +23,7 @@ div.submenu ul.flat-list2 > li > a[href*="page=wiki"][href*="s=create"] {
     /* default.css sets `h3 { display: inline }`, which drops vertical margins */
     display: block;
     margin: 0 0 1.5rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;

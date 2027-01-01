@@ -17,3 +17,44 @@ body {
 [href="index.php?page=help"] {
   display: none;
 }
+
+/* Shorter than the posts bar. Size stays the browser input size so it
+   matches the posts search; the face comes from the global form font.
+   The markup separates the field and button with a space; flex gap
+   replaces that. The trailing breaks only held the blank line below. */
+#static-index form {
+  display: inline-flex;
+  gap: var(--search-area-gap);
+  align-items: center;
+  margin-bottom: 1lh;
+
+  > br {
+    display: none;
+  }
+
+  #tags-search,
+  input.secondary_search {
+    box-sizing: border-box;
+    height: var(--search-control-h);
+    font-size: revert;
+    line-height: normal;
+  }
+
+  #tags-search {
+    padding: 0 0.75rem !important;
+  }
+
+  input.secondary_search {
+    padding: 0 1.25rem !important;
+    color: var(--crust) !important;
+    font-weight: 600;
+    background: var(--blue) !important;
+    border: none !important;
+    appearance: none;
+    cursor: pointer;
+
+    &:hover {
+      background: var(--sapphire) !important;
+    }
+  }
+}

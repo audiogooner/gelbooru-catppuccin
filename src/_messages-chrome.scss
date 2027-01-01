@@ -4,7 +4,7 @@
 
 @mixin shell {
   body {
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
   }
 
   .grid-container {
@@ -73,6 +73,7 @@
 
     .menu__item {
       color: var(--text) !important;
+      font-family: var(--font-sans) !important;
 
       &:hover {
         background-color: var(--surface1) !important;

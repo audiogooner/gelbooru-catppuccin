@@ -13,7 +13,7 @@ div.submenu ul.flat-list2 > li > a[href*="s=profile"] {
   padding: 1.25rem 1.25rem 2rem !important;
   text-align: left;
   color: var(--text);
-  font-family: verdana, sans-serif, helvetica;
+  font-family: var(--font-sans);
   font-size: 12px;
   line-height: 1.5;
 
@@ -24,7 +24,7 @@ div.submenu ul.flat-list2 > li > a[href*="s=profile"] {
   > h2 {
     display: block;
     margin: 0 0 0.35rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
