@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-Then open [http://127.0.0.1:3847](http://127.0.0.1:3847) and install the userscript from that page in Violentmonkey ([http://127.0.0.1:3847/dev.user.js](http://127.0.0.1:3847/dev.user.js)). Open [gelbooru.com](https://gelbooru.com) — changes under `src/` and bundle changes in `style.config.mjs` compile and inject automatically. Every successful rebuild also publishes the latest complete UserStyle to `gelbooru.user.css`; a Sass or configuration error leaves the last good bundle in place.
+Then open [http://127.0.0.1:3847](http://127.0.0.1:3847) and install the userscript from that page in Violentmonkey ([http://127.0.0.1:3847/dev.user.js](http://127.0.0.1:3847/dev.user.js)). Open [gelbooru.com](https://gelbooru.com) — changes under `src/` and bundle changes in `style.config.mjs` compile and inject automatically. A Sass or configuration error leaves the last good bundle in place. The exported CSS files only change when you release.
 
 Reinstall the userscript if you still have the old copy. Overlay markers are `data-userstyle-dev`, and the install URL is `/dev.user.js`.
 
@@ -68,11 +68,22 @@ npm run export
 
 Writes an expanded Stylus/Violentmonkey UserStyle to `gelbooru.user.css` (git / review) and a minified install copy to `gelbooru.min.user.css`.
 
+## Release
+
+```bash
+npm run release -- patch            # or minor, major, 1.2.3
+npm run release -- patch --dry-run  # summary only
+```
+
+Runs `npm run check`, bumps the version, exports both files, and shows the changes. After you confirm, it commits, tags, and pushes. userstyles.world picks up the new version within about four hours, and GitHub creates a release from the tag.
+
+Don’t commit exported CSS between releases. CI fails if a new version does not match its source.
+
 ## Lint
 
 ```bash
 npm run lint:styles              # errors in full; warning counts
-npm run lint:styles -- --verbose # list every warning
+npm run lint:styles -- --update-baseline # accept the current warnings
 ```
 
 Compiles each page bundle and reports duplicate selectors, copied declaration blocks, rules that already live in `base.scss`, and selectors that miss the page snapshot. See [`docs/LINT.md`](docs/LINT.md).
