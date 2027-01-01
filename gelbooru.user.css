@@ -1,6 +1,6 @@
 /* ==UserStyle==
 @name            Gelbooru - Catppuccin Mocha
-@version         1.1.1
+@version         1.1.2
 @description     A dark theme for Gelbooru using the Catppuccin Mocha color palette
 @author          Nanumpf
 @preprocessor    default
@@ -97,6 +97,8 @@
     --base: #1e1e2e;
     --mantle: #181825;
     --crust: #11111b;
+    /* SF Pro on macOS, Segoe UI on Windows, Roboto on Android. */
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
 
   /* ----------------------------------------------------
@@ -106,6 +108,22 @@
   body {
     background-color: var(--base) !important;
     color: var(--text) !important;
+    font-family: var(--font-sans) !important;
+  }
+
+  /* One root size on every page. Bootstrap sets 10px; the grid pages leave the
+     browser default, and rem has to mean the same length either way. */
+  html {
+    font-size: 16px !important;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-sans) !important;
   }
 
   a {
@@ -115,6 +133,19 @@
   /* ----------------------------------------------------
      FORM ELEMENTS
      ---------------------------------------------------- */
+  /* Controls and jQuery UI widgets otherwise keep Arial or the browser face. */
+  button,
+  input,
+  select,
+  textarea,
+  .ui-widget,
+  .ui-widget button,
+  .ui-widget input,
+  .ui-widget select,
+  .ui-widget textarea {
+    font-family: var(--font-sans) !important;
+  }
+
   textarea,
   input {
     background-color: var(--surface0);
@@ -365,13 +396,19 @@
     color: var(--blue) !important;
     transition: color 0.5s;
   }
-  #static-index > div:nth-child(8) > a:nth-child(1),
+  #static-index > div:nth-child(8) > a,
   #static-index > small:nth-child(19) a {
+    color: var(--blue) !important;
+  }
+  #static-index > div:nth-child(8) > a:hover, #static-index > div:nth-child(8) > a:focus,
+  #static-index > small:nth-child(19) a:hover,
+  #static-index > small:nth-child(19) a:focus {
     color: var(--blue) !important;
   }
   #static-index > div:nth-child(8),
   #static-index > small:nth-child(18) {
     color: var(--subtext2) !important;
+    font-family: var(--font-sans) !important;
   }
   #static-index > small:nth-child(19) {
     color: var(--subtext2) !important;
@@ -386,6 +423,7 @@
   }
   #links > a:nth-child(n) {
     color: var(--subtext1) !important;
+    font-family: var(--font-sans) !important;
     transition: color 140ms;
   }
   #links > a:nth-child(n):hover {
@@ -729,7 +767,7 @@
     overflow: hidden;
     background: var(--surface0) !important;
     border: 0;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     line-height: 1.42857143;
   }
@@ -763,7 +801,7 @@
   #navbar .navbar-nav > li > a {
     padding: 20px 16px 23px !important;
     color: var(--text) !important;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     font-weight: normal;
     line-height: 1.42857143;
@@ -825,7 +863,7 @@
     padding: 15px 15px !important;
     margin: 0 !important;
     color: var(--text) !important;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px !important;
     font-weight: normal;
     line-height: 1.42857143;
@@ -855,7 +893,7 @@
      Matches posts-page .topnav / .navSubmenu (gridStyle.css) 1:1.
      Compiled once by src/chrome-default.scss — do not @include from page files. */
   body {
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     line-height: 1.42857143;
   }
@@ -878,7 +916,7 @@
     font-size: 12px !important;
     font-weight: normal;
     line-height: 1.42857143;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
   }
 
   h2.siteName {
@@ -944,7 +982,7 @@
     content: "Settings";
     font-size: 12px;
     font-weight: inherit;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     line-height: 1.42857143;
   }
 
@@ -988,7 +1026,7 @@
     font-size: 12px !important;
     font-weight: normal;
     line-height: 1.42857143;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     white-space: nowrap;
     text-decoration: none;
   }
@@ -1018,7 +1056,7 @@
      src/chrome-messages-thread.scss (thread-list) — do not @include from page files. */
   /* Conversation thread list in the left column (list + view). */
   body {
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
   }
 
   .grid-container {
@@ -1079,6 +1117,7 @@
     }
     .menu__item {
       color: var(--text) !important;
+      font-family: var(--font-sans) !important;
     }
     .menu__item:hover {
       background-color: var(--surface1) !important;
@@ -1224,6 +1263,42 @@
 
   [href="index.php?page=help"] {
     display: none;
+  }
+
+  /* Shorter than the posts bar. Size stays the browser input size so it
+     matches the posts search; the face comes from the global form font.
+     The markup separates the field and button with a space; flex gap
+     replaces that. The trailing breaks only held the blank line below. */
+  #static-index form {
+    display: inline-flex;
+    gap: var(--search-area-gap);
+    align-items: center;
+    margin-bottom: 1lh;
+  }
+  #static-index form > br {
+    display: none;
+  }
+  #static-index form #tags-search,
+  #static-index form input.secondary_search {
+    box-sizing: border-box;
+    height: var(--search-control-h);
+    font-size: revert;
+    line-height: normal;
+  }
+  #static-index form #tags-search {
+    padding: 0 0.75rem !important;
+  }
+  #static-index form input.secondary_search {
+    padding: 0 1.25rem !important;
+    color: var(--crust) !important;
+    font-weight: 600;
+    background: var(--blue) !important;
+    border: none !important;
+    appearance: none;
+    cursor: pointer;
+  }
+  #static-index form input.secondary_search:hover {
+    background: var(--sapphire) !important;
   }
 }
 
@@ -1499,7 +1574,7 @@
     padding: 0 !important;
     color: var(--text) !important;
     font-size: 12px !important;
-    font-family: verdana, sans-serif, helvetica !important;
+    font-family: var(--font-sans) !important;
     text-align: left !important;
     background: none !important;
     border: none !important;
@@ -1516,7 +1591,7 @@
   #user-edit h3 {
     display: block;
     margin: 0 0 0.5rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.15em;
     letter-spacing: -0.02em;
     color: var(--text);
@@ -1613,7 +1688,7 @@
     padding: 1.25rem 1.25rem 2rem 30px !important;
     text-align: left;
     color: var(--text);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     line-height: 1.5;
   }
@@ -1625,7 +1700,7 @@
   #user-record > h4 {
     display: block;
     margin: 0 0 0.85rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.15em;
     font-weight: bold;
     letter-spacing: -0.02em;
@@ -2164,7 +2239,7 @@
     padding: 1.25rem 1.25rem 2rem !important;
     text-align: left;
     color: var(--text);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     line-height: 1.5;
   }
@@ -2174,7 +2249,7 @@
   #content > h2 {
     display: block;
     margin: 0 0 0.35rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -2608,7 +2683,7 @@
     /* default.css sets `h3 { display: inline }`, which drops vertical margins */
     display: block;
     margin: 0 0 1.5rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -2781,7 +2856,7 @@
     display: block;
     margin: 0 0 0.75rem;
     color: var(--text);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -2812,7 +2887,7 @@
     width: 100% !important;
     padding: 0.55rem 0.9rem !important;
     margin-bottom: 0.75rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
   }
   div.content form input[name=title]:disabled {
@@ -2827,7 +2902,7 @@
     padding: 0.75rem 0.9rem !important;
     margin-bottom: 1rem;
     color: var(--text);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     line-height: 1.55;
     resize: vertical;
@@ -2933,7 +3008,7 @@
     display: block !important;
     margin: 0 0 0.75rem;
     color: var(--text);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -2958,7 +3033,7 @@
     width: 100% !important;
     padding: 0.55rem 0.9rem !important;
     margin-bottom: 0.75rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     /* The title is always locked while editing an existing article */
   }
@@ -2974,7 +3049,7 @@
     padding: 0.75rem 0.9rem !important;
     margin-bottom: 1rem;
     color: var(--text);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     line-height: 1.55;
     resize: vertical;
@@ -3649,14 +3724,14 @@
     margin: 0 1.25rem;
     padding: 1rem 0 0.7rem;
     color: var(--subtext0);
-    font-family: HideSeps, verdana, sans-serif, helvetica;
+    font-family: HideSeps, var(--font-sans);
     font-size: 0.95em !important;
   }
   main > span:not(:first-of-type) {
     border-top: 1px solid var(--surface0);
   }
   main > span > a {
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
   }
   main > span > a:nth-child(2) {
     padding: 0.15em 0.7em;
@@ -4099,7 +4174,7 @@
   }
   #content > h3 {
     margin: 0 0 1rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -4261,7 +4336,7 @@
   }
   .mainBodyPadding > h2 {
     margin: 0 0 0.6rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     color: var(--text);
@@ -4285,7 +4360,7 @@
   }
   .postAdd h4 {
     margin: 0 0 0.4rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.05em;
     font-weight: 700;
     color: var(--text);
@@ -4534,7 +4609,7 @@
   }
   ul.tag-list h3 {
     margin: 1rem 0 0.4rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.05em;
     font-weight: 700;
     letter-spacing: -0.02em;
@@ -4588,7 +4663,7 @@
   }
   .mainBodyPadding > h2 {
     margin: 1.25rem 0 0.75rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     color: var(--text);
@@ -4938,7 +5013,7 @@
     height: 100%;
     padding: 0 0.75rem;
     font-size: 12px;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     background: var(--surface0);
     border-radius: 7px;
   }
@@ -4980,7 +5055,7 @@
   }
   table.post-view h2 {
     margin: 0 0 0.65rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     color: var(--text);
@@ -5498,7 +5573,7 @@
     margin: 0 auto;
     padding: 0;
     color: var(--subtext0);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 13px;
     line-height: 1.6;
   }
@@ -5523,7 +5598,7 @@
     margin: 0 auto;
     padding: 1.5rem 1.25rem 2.5rem !important;
     color: var(--subtext0);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 13px;
     line-height: 1.65;
   }
@@ -5595,7 +5670,7 @@
     margin: 0 auto;
     padding: 0;
     color: var(--subtext0);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 13px;
     line-height: 1.6;
   }
@@ -5756,7 +5831,7 @@
   }
   #new_topic .replies-box h3 {
     margin: 0 0 0.85rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -5969,7 +6044,7 @@
   .padding15 > .container-fluid > b:first-of-type {
     display: block;
     margin: 1rem 0;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -6673,7 +6748,7 @@
     margin: 0.15rem 0 0.75rem;
     padding: 0.55rem 0.75rem !important;
     color: var(--text) !important;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     background: var(--base) !important;
     border: 1px solid var(--surface1) !important;
     border-radius: 7px !important;
@@ -6960,7 +7035,7 @@
     max-width: 42em;
     margin: 0 auto 1rem;
     color: var(--text);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
   }
@@ -7306,7 +7381,7 @@
   div.content > h3 {
     display: block;
     margin: 0 0 0.85rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -7381,7 +7456,7 @@
     margin: 0;
     padding: 0.45rem 0.65rem !important;
     color: var(--text) !important;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     font-weight: normal;
     background: var(--base) !important;
@@ -7414,7 +7489,7 @@
     margin: 0 0 0.85rem;
     padding: 0.55rem 0.75rem !important;
     color: var(--text) !important;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     background: var(--base) !important;
     border: 1px solid var(--surface1) !important;
@@ -7530,7 +7605,7 @@
     padding: 1.25rem 20px 2rem !important;
     text-align: left;
     color: var(--subtext0);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     line-height: 1.5;
     max-width: 54rem;
@@ -7568,7 +7643,7 @@
   #static-more h4 {
     margin: 0 0 0.3rem !important;
     padding: 0 !important;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.05em;
     font-weight: bold;
     line-height: 1.3;
@@ -7594,7 +7669,7 @@
     max-width: 42em;
     margin-top: 1.25rem !important;
     color: var(--text);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     line-height: 1.55;
   }
@@ -7603,7 +7678,7 @@
   div.help h3,
   div.help h4 {
     display: block;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-weight: bold;
     line-height: 1.3;
     color: var(--text) !important;
@@ -7753,7 +7828,7 @@
     border-radius: 10px;
     overflow: hidden;
     color: var(--text) !important;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
   }
   .padding15 table th,
@@ -8020,7 +8095,7 @@
   #content > div:has(+ table.highlightable) {
     margin: 0 0 0.75rem !important;
     color: var(--text) !important;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -8153,7 +8228,7 @@
   #content > h3 {
     margin: 0 0 1.75rem;
     padding: 0;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -8495,7 +8570,7 @@
   .padding15 h3 {
     margin: 0 0 1rem !important;
     color: var(--text) !important;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -8508,7 +8583,7 @@
   .container-fluid > div[style*=padding-left] {
     padding: 0 !important;
     color: var(--subtext1);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     line-height: 2;
     /* Version headings and "=====" rules are bare text nodes between <br>s */
@@ -8588,7 +8663,7 @@
   .padding15 h3 {
     margin: 0 0 1rem !important;
     color: var(--text) !important;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -8606,7 +8681,7 @@
   #content > div[style*=padding-left] {
     padding: 0 !important;
     color: var(--subtext1);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px !important;
     line-height: 2;
     /* Version headings and "=====" rules are bare text nodes between <br>s */
@@ -8699,7 +8774,7 @@
   }
   #content > h3 {
     margin: 0 0 0.85rem;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.5em;
     font-weight: bold;
     line-height: 1.25;
@@ -8717,7 +8792,7 @@
     padding: 0;
     margin: 0 0 0.75rem;
     color: var(--text);
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 1.05em;
     font-weight: 700;
   }
@@ -8846,7 +8921,7 @@
     margin: 0.75rem 0.5rem 0 0;
     padding: 0.55rem 1.25rem !important;
     color: var(--crust) !important;
-    font-family: verdana, sans-serif, helvetica;
+    font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 600;
     line-height: 1.2;

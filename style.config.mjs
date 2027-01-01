@@ -67,7 +67,7 @@ const rawInstallCss = `${githubRepo.replace(
 
 export const metadata = {
   name: "Gelbooru - Catppuccin Mocha",
-  version: "1.1.1",
+  version: "1.1.2",
   description: "A dark theme for Gelbooru using the Catppuccin Mocha color palette",
   author: "Nanumpf",
   preprocessor: "default",
